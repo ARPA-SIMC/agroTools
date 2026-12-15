@@ -2,6 +2,7 @@
 #define CRIT3DCOLOR_H
 
     #include <vector>
+    #include <algorithm>
 
     namespace classificationMethod
     {
@@ -38,6 +39,12 @@
         void initialize(unsigned int nrKeyColors, unsigned int nrColors);
         bool classify();
 
+        bool reverse()
+        {
+            std::reverse(keyColor.begin(), keyColor.end());
+            return classify();
+        }
+
         unsigned int nrColors() const { return _nrColors; }
         unsigned int nrKeyColors() const { return _nrKeyColors; }
 
@@ -65,8 +72,8 @@
         bool isHideZero() const { return _isHideZero; }
     };
 
-    bool setDefaultScale(Crit3DColorScale& myScale);
-    bool setRandomColors(Crit3DColorScale& myScale);
+    bool setDefaultScale(Crit3DColorScale& myScale, int nrColors = 256);
+    bool setRandomColors(Crit3DColorScale& myScale, int nrColors = 256);
     bool setDTMScale(Crit3DColorScale& myScale);
     bool setTemperatureScale(Crit3DColorScale& myScale);
     bool setSlopeStabilityScale(Crit3DColorScale& myScale);
@@ -77,12 +84,12 @@
     bool setWindIntensityScale(Crit3DColorScale& myScale);
     bool setCenteredScale(Crit3DColorScale& myScale);
     bool setCircolarScale(Crit3DColorScale& myScale);
-    bool roundColorScale(Crit3DColorScale& myScale, int nrIntervals, bool lessRounded);
-    bool reverseColorScale(Crit3DColorScale& myScale);
     bool setGrayScale(Crit3DColorScale& myScale);
     bool setBlackScale(Crit3DColorScale& myScale);
     bool setSurfaceWaterScale(Crit3DColorScale& myScale);
     bool setLAIScale(Crit3DColorScale& myScale);
+
+    bool roundColorScale(Crit3DColorScale& myScale, int nrIntervals, bool lessRounded);
 
     void mixColors(const Crit3DColor &backColor, const Crit3DColor &foreColor, Crit3DColor &outColor, float alpha);
 

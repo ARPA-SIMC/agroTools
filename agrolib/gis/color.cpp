@@ -179,9 +179,9 @@ unsigned int Crit3DColorScale::getColorIndex(double value) const
 }
 
 
-bool setRandomColors(Crit3DColorScale& myScale)
+bool setRandomColors(Crit3DColorScale& myScale, int nrColors)
 {
-    myScale.initialize(64, 64);
+    myScale.initialize(nrColors, nrColors);
 
     constexpr double goldenRatio = 0.618033988749895;
 
@@ -230,9 +230,9 @@ bool setRandomColors(Crit3DColorScale& myScale)
 }
 
 
-bool setDefaultScale(Crit3DColorScale& myScale)
+bool setDefaultScale(Crit3DColorScale& myScale, int nrColors)
 {
-    myScale.initialize(4, 256);
+    myScale.initialize(4, nrColors);
 
     myScale.keyColor[0] = Crit3DColor(0, 0, 255);         /*!< blue */
     myScale.keyColor[1] = Crit3DColor(64, 196, 64);       /*!< green */
@@ -423,24 +423,6 @@ bool setBlackScale(Crit3DColorScale& myScale)
     myScale.keyColor[0] = Crit3DColor(0, 0, 0);
     myScale.keyColor[1] = Crit3DColor(0, 0, 0);
 
-    return myScale.classify();
-}
-
-
-bool reverseColorScale(Crit3DColorScale& myScale)
-{
-    // copy key colors
-    std::vector<Crit3DColor> oldKeyColor = myScale.keyColor;
-
-    // reverse key colors
-    unsigned int lastIndex = myScale.nrKeyColors() - 1;
-    for (unsigned int i = 0; i < myScale.nrKeyColors(); i++)
-    {
-        myScale.keyColor[i] = oldKeyColor[lastIndex - i];
-    }
-    oldKeyColor.clear();
-
-    // reclassify
     return myScale.classify();
 }
 
