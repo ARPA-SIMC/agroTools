@@ -52,8 +52,8 @@ SOURCES += \
     main.cpp
 
 
-INCLUDEPATH +=  ../../agrolib/crit3dDate ../../agrolib/mathFunctions ../../agrolib/gis ../../agrolib/crop  \
-                ../../agrolib/utilities ../../agrolib/shapeUtilities  \
+INCLUDEPATH +=  ../../agrolib/crit3dDate ../../agrolib/mathFunctions ../../agrolib/gis   \
+                ../../agrolib/utilities ../../agrolib/cropDb ../../agrolib/shapeUtilities  \
                 ../../agrolib/shapeHandler ../../agrolib/netcdfHandler \
                 ../../agrolib/shapeHandler/shapelib ../../agrolib/criteriaOutput
 
@@ -75,6 +75,7 @@ CONFIG(debug, debug|release) {
         LIBS += -L../../agrolib/gdalHandler/debug -lgdalHandler
     }
     LIBS += -L../../agrolib/shapeHandler/debug -lshapeHandler
+    LIBS += -L../../agrolib/cropDb/debug -lcropDb
     LIBS += -L../../agrolib/utilities/debug -lutilities
     LIBS += -L../../agrolib/gis/debug -lgis
     LIBS += -L../../agrolib/crit3dDate/debug -lcrit3dDate
@@ -89,6 +90,7 @@ CONFIG(debug, debug|release) {
         LIBS += -L../../agrolib/gdalHandler/release -lgdalHandler
     }
     LIBS += -L../../agrolib/shapeHandler/release -lshapeHandler
+    LIBS += -L../../agrolib/cropDb/release -lcropDb
     LIBS += -L../../agrolib/utilities/release -lutilities
     LIBS += -L../../agrolib/gis/release -lgis
     LIBS += -L../../agrolib/crit3dDate/release -lcrit3dDate
