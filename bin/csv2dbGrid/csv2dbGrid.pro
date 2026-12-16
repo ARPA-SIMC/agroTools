@@ -4,6 +4,24 @@ QT += core sql xml
 CONFIG += c++17 console
 CONFIG -= app_bundle
 
+unix:{
+    CONFIG(debug, debug|release) {
+        TARGET = debug/Csv2dbGrid
+    } else {
+        TARGET = release/Csv2dbGrid
+    }
+}
+macx:{
+    CONFIG(debug, debug|release) {
+        TARGET = debug/Csv2dbGrid
+    } else {
+        TARGET = release/Csv2dbGrid
+    }
+}
+win32:{
+    TARGET = Csv2dbGrid
+}
+
 win32:{
     QMAKE_CXXFLAGS += -openmp -GL
     QMAKE_LFLAGS   += -LTCG
@@ -32,23 +50,6 @@ SOURCES += \
         import.cpp \
         main.cpp
 
-unix:{
-    CONFIG(debug, debug|release) {
-        TARGET = debug/Csv2dbGrid
-    } else {
-        TARGET = release/Csv2dbGrid
-    }
-}
-macx:{
-    CONFIG(debug, debug|release) {
-        TARGET = debug/Csv2dbGrid
-    } else {
-        TARGET = release/Csv2dbGrid
-    }
-}
-win32:{
-    TARGET = Csv2dbGrid
-}
 
 INCLUDEPATH +=  ../../agrolib/crit3dDate ../../agrolib/mathFunctions ../../agrolib/gis \
                 ../../agrolib/utilities ../../agrolib/meteo ../../agrolib/dbMeteoGrid ../../agrolib/solarRadiation

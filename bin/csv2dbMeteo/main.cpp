@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
- * csvToMeteoDb
+ * Csv2dbMeteo
  *
- * USAGE: cvsToMeteoDb [inputPath] [outputDb]
+ * USAGE: Csv2dbMeteo [inputPath] [outputDb]
  * inputPath: input directory of csv data files
  * outputDb: output database (SQLite)
  * --------------------------------------------------------------------------

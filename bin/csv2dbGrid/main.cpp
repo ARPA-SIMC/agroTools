@@ -9,7 +9,7 @@
 
 void usage()
 {
-    std::cout << "\nUsage: \ncsv2dbGrid <project.ini>" << std::endl << std::endl
+    std::cout << "\nUsage: \nCsv2dbGrid <project.ini>" << std::endl << std::endl
               << "Imports daily or hourly meteorological series (single series or ensembles) into a MYSQL grid (PRAGA format)." << std::endl
               << "WARNING: ensembles support only daily data." << std::endl << std::endl;
 
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
         if (! import.getIsMultiVariable())
         {
             bool isAvbVariable = false;
-            for (size_t j= 0; j < varList.size(); ++j)
+            for (int j= 0; j < varList.size(); ++j)
             {
                 // check file of interest
                 if(fileName.left(varList[j].size()) == varList[j])
