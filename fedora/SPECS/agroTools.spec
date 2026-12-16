@@ -4,7 +4,7 @@
 %{!?srcarchivename: %global srcarchivename %{name}-%{version}-%{releaseno}}
 
 Name:           agroTools
-Version:        2.0.5
+Version:        2.1.0
 Release:        %{releaseno}%{?dist}
 Summary:        Agro tools
 
@@ -70,6 +70,9 @@ cp -a deploy/appimage/usr/share/agroTools %{buildroot}/%{_datadir}/
 %{_datadir}/agroTools/*
 
 %changelog
+* Wed Dec 16 2026 Fausto Tomei <ftomei@arpae.it> - 2.1.0-1
+- Release 2.1.0
+
 * Tue Aug 18 2026 Fausto Tomei <ftomei@arpae.it> - 2.0.5-1
 - Release 2.0.5
 
